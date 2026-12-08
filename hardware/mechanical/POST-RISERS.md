@@ -112,9 +112,41 @@ on its open side with the boss up, as below. Print it as it is.
 
 **Print one first.** Print `post-riser-A.stl` alone and check it both ways.
 It should slide over post A and sit flat on the shoulder, and P19's socket at A
-should go onto its boss. If it's tight, rebuild with more clearance:
-`uv run tools/make_post_risers.py --height 4 --clearance 0.3`. If it rocks,
-use `--clearance 0.15`. Then print all four.
+should go onto its boss.
+
+- **Tight:** rebuild with more clearance:
+  `uv run tools/make_post_risers.py --height 4 --clearance 0.3`.
+- **Loose side to side:** use `--clearance 0.15`.
+- **Doesn't sit flat, or tips on the post top:** the roof inside the cup has
+  sagged. Try the support interface below before changing the design.
+
+Then print all four.
+
+### Optional: PLA/PETG support interface for a flat seat
+
+The roof inside each cup is the face that sits on P18's post shoulder, so it
+sets the lift. Printed as a bridge, it can sag slightly. If the test print
+doesn't sit flat on the post, support that roof with an interface in the other material.
+PLA and PETG barely bond, so the support comes away cleanly and leaves a flat
+face. This needs a printer that can change filament mid-print (an AMS, an MMU
+or a toolchanger).
+
+- Use the other material for the **support interface only**: PLA under PETG
+  parts, or PETG under PLA parts. Print the support body in the part's own
+  material to keep swaps and purge waste down.
+- Set the top Z distance to 0. The materials don't bond, so no gap is needed.
+- Supports inside the cup start on the bed, so "on build plate only" still
+  generates them. The support comes out through the open bottom of the cup.
+
+**Expect to adjust settings.** The low adhesion that makes the interface
+release can also stop it holding: the owner had to adjust settings because
+PETG didn't stick well to PLA in the support. Things to try:
+
+- More interface layers (3–4), and a denser interface pattern with less spacing.
+- Slower interface speed, and less cooling on the interface layers.
+- PLA as the interface under PETG parts, if PETG on PLA is the combination
+  that won't hold.
+- A smaller top Z distance, if it was set above 0.
 
 ## Fit
 
