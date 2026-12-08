@@ -1,0 +1,32 @@
+{
+  "commands": [
+    {
+      "command": "file.insert_mesh",
+      "params": {
+        "path": "../exports/post-riser-A.stl",
+        "name": "PostRiserA"
+      }
+    },
+    {
+      "command": "file.insert_mesh",
+      "params": {
+        "path": "../exports/post-riser-B.stl",
+        "name": "PostRiserB"
+      }
+    },
+    {
+      "command": "file.insert_mesh",
+      "params": {
+        "path": "../exports/post-riser-C.stl",
+        "name": "PostRiserC"
+      }
+    },
+    {
+      "command": "file.insert_mesh",
+      "params": {
+        "path": "../exports/post-riser-DE.stl",
+        "name": "PostRiserDE"
+      }
+    }
+  ]
+}

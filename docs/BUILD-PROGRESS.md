@@ -1,7 +1,16 @@
 # Coglet build progress
 
-Updated: 2026-11-10. This is a milestone record, not a live activity indicator.
-Changes are local and uncommitted; nothing from this work has been pushed.
+Updated: 2026-12-07. This is a milestone record, not a live activity indicator.
+The work below was committed on 2026-11-11 (`6a01b8e`, `3fee81f`).
+
+## On hold (2026-12-07)
+
+The owner has paused the CAD work so they can assemble the physical robot and
+work on modifications. The SolidCraft work stops at the checkpoint below.
+Nothing is half-built: every file it produced is committed, and no CAD process
+is running. To resume, start from **Next owner input**. Measurements taken
+during assembly (spline fit, horn types, the XIAO board actually used) feed
+straight back into that list.
 
 ## Current checkpoint
 
@@ -23,10 +32,11 @@ mounting and horn dimensions depend on those answers.
 | Establish SolidCraft CLI/MCP support | Launcher verified | [Setup](SOLIDCRAFT.md); MCP initialization/tool discovery passed; chat client registration not done |
 | Inventory print pack | Complete | [61 component occurrences on 5 plates](../hardware/mechanical/reference/INVENTORY.md) |
 | Import SolidCraft reference | Complete | [48 grouped mesh bodies; triangle counts preserved](../hardware/mechanical/solidcraft/README.md) |
-| Identify functional parts and assembly placement | In progress | 61 separate meshes verified; [six structural close-ups](../hardware/mechanical/reference/parts/STRUCTURAL-PARTS.md); assembled datums still needed |
+| Identify functional parts and assembly placement | On hold (was in progress) | 61 separate meshes verified; [six structural close-ups](../hardware/mechanical/reference/parts/STRUCTURAL-PARTS.md); assembled datums still needed |
 | Recreate editable CAD | Not started | Begin with parts affected by electronics mounting |
 | Servo sizing coupon | Ready for physical trial | 31 round bores, 3.0–6.0 mm; editable SolidCraft source and checked STL/STEP exports; no toothed interface yet |
 | Design carrier installation and horn adaptations | Not started | Dimensions and component variants required before finalizing |
+| Mod: post risers to clear the carrier (P18 to P19) | Ready for physical trial | Four adapters, H = 4 mm (owner confirmed); [design and checks](../hardware/mechanical/POST-RISERS.md); not yet printed or fitted |
 | Reconcile carrier generated outputs | Fixed | False stale warnings caused by Windows text encoding; generator now uses UTF-8 explicitly |
 | Write illustrated installation sequence | Not started | Use verified CAD views and physical build photos |
 | Physical build and second-builder validation | Not started | Record observed results only |

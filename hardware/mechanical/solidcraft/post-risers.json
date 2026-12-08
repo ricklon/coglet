@@ -1,0 +1,74 @@
+{
+  "height_mm": 4.0,
+  "clearance_mm": 0.2,
+  "wall_mm": 1.6,
+  "skirt_mm": 3.5,
+  "screw_hole_mm": 2.5,
+  "p19_on_p18_mm": [
+    119.45,
+    -138.66,
+    30.85
+  ],
+  "adapters": {
+    "A": {
+      "volume_mm3": 1386.3,
+      "bounds_mm": [
+        143.46,
+        75.05,
+        27.35,
+        164.0,
+        95.19,
+        37.85
+      ],
+      "overlap_with_p18_mm3": -0.0,
+      "overlap_with_raised_p19_mm3": 0.0,
+      "overlap_with_parts_moved_0_15_mm3": 0.0,
+      "dropped_pieces_mm3": []
+    },
+    "B": {
+      "volume_mm3": 1162.5,
+      "bounds_mm": [
+        146.44,
+        17.33,
+        27.35,
+        164.73,
+        33.24,
+        37.85
+      ],
+      "overlap_with_p18_mm3": 0.0,
+      "overlap_with_raised_p19_mm3": 0.0,
+      "overlap_with_parts_moved_0_15_mm3": 0.0,
+      "dropped_pieces_mm3": []
+    },
+    "C": {
+      "volume_mm3": 1197.0,
+      "bounds_mm": [
+        218.15,
+        17.33,
+        27.35,
+        237.83,
+        33.23,
+        37.85
+      ],
+      "overlap_with_p18_mm3": 0.0,
+      "overlap_with_raised_p19_mm3": 0.0,
+      "overlap_with_parts_moved_0_15_mm3": 0.0,
+      "dropped_pieces_mm3": []
+    },
+    "DE": {
+      "volume_mm3": 1767.2,
+      "bounds_mm": [
+        233.15,
+        51.05,
+        27.35,
+        249.56,
+        83.92,
+        37.85
+      ],
+      "overlap_with_p18_mm3": -0.0,
+      "overlap_with_raised_p19_mm3": -0.0,
+      "overlap_with_parts_moved_0_15_mm3": 0.0,
+      "dropped_pieces_mm3": []
+    }
+  }
+}

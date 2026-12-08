@@ -1,0 +1,106 @@
+# Post risers: lifting P19 off P18 to clear the carrier
+
+The carrier perfboard stands a little too tall for the space between the base
+plate **C068-O20-P18** (`Full (9).stl_3`) and the part above it,
+**C068-O20-P19** (`Full (9).stl_2`). These four adapters sit on P18's posts and
+raise P19 by **H** mm. Neither upstream part is changed.
+
+Derived from Will Cogley / NMRobotics LTD geometry, CC BY-NC 4.0. See the
+[upstream provenance](UPSTREAM.md).
+
+## Files
+
+- [Print layout STL, all four](exports/post-risers-print.stl)
+- Single adapters, placed as they sit on P18: [A](exports/post-riser-A.stl),
+  [B](exports/post-riser-B.stl), [C](exports/post-riser-C.stl),
+  [D+E](exports/post-riser-DE.stl)
+- [SolidCraft design](solidcraft/post-risers.sc): the four as mesh bodies, in P18's frame
+- [Settings and checks for this build](solidcraft/post-risers.json)
+- Generator: [`tools/make_post_risers.py`](../../tools/make_post_risers.py)
+
+There is no STEP: these are meshes cut from meshes, and SolidCraft 0.58 won't
+convert them.
+
+![Risers on P18](reference/post-risers-on-p18.png)
+
+## The joint
+
+P19 meets P18 at five features, all reaching z 33.85 in P18's print frame:
+
+| Feature | Shape on P18 | What P19 does there |
+|---|---|---|
+| A | Ø17 post, Ø10 × 3 mm boss on a shoulder at z 30.85, Ø2.1 pilot | Ø10.3 socket, screw through Ø2.5 with a Ø6 counterbore |
+| B | 15 × 12.7 block, same boss (flush with one edge) | as A |
+| C | 16.5 × 12.7 block, same boss | as A |
+| D | 13.2 × 15.5 flat-topped block | rests on its top |
+| E | Ø~10 post with a Ø2.1 pilot | 3 mm pocket, screw through Ø2.5 |
+
+A, B, C and E are the four screwed posts. D only carries P19's weight. D is
+4 mm from E, so it shares E's adapter, which makes four adapters. That was my
+choice: a separate adapter for D, or none, is easy to make instead.
+P19's placement on P18 was found by matching its three screw holes to the
+pilots in A, B and C. In that position the two meshes overlap by 1.5 mm³,
+all of it on D's top face.
+
+## How each adapter is made
+
+1. Take the post's outline just below the joint, grow it by the wall, and
+   extrude it from the skirt depth below the shoulder up to the new shoulder.
+   On top of that, add a copy of P18's own top (the boss, or the last 3 mm of D
+   and E), raised by H.
+2. Subtract P18, grown by the clearance, so the adapter fits down over the post.
+3. Subtract P19, raised by H and grown by the clearance, so P19 fits onto it.
+4. Cut Ø2.5 screw holes through at A, B, C and E.
+
+The clearance is applied in X and Y only. The seating faces stay exactly H
+apart, so P19 sits H higher and nothing else changes.
+
+![Sections through each joint at H = 4 mm](reference/post-risers-sections.png)
+
+## Settings (this build)
+
+| Setting | Value | Option |
+|---|---|---|
+| Lift H | **4.0 mm**, confirmed by the owner on 2026-12-07 | `--height` |
+| Clearance per side | 0.2 mm | `--clearance` |
+| Sleeve wall | 1.6 mm | `--wall` |
+| Skirt below the shoulder | 3.5 mm (stays above the side holes at z ≈ 25.5) | `--skirt` |
+| Screw clearance hole | 2.5 mm | `--screw` |
+
+```powershell
+uv run tools/make_post_risers.py --height 4
+```
+
+**Choosing H.** P18's boss is 3 mm tall. Each adapter takes the boss in a
+socket and repeats it on top, so H must be at least **3.8 mm**: the boss plus a
+0.8 mm floor. The generator refuses anything smaller. At H = 2 the D+E
+adapter's cap comes loose, and A and C lose their boss copy. For a lift under
+3.8 mm, a flat shim ring under P19 is the better design; it isn't built here.
+
+## Software checks (H = 4 mm)
+
+- Each adapter is one body, and its overlap with P18 and with the raised P19
+  is 0 mm³. That holds by construction, so as an independent check each part
+  was also moved 0.15 mm (less than the clearance) in ±X and ±Y: the overlap
+  stays 0.
+- Volumes: A 1386, B 1163, C 1197, D+E 1767 mm³.
+- SolidCraft reports all four as closed. A few edges are shared by four faces,
+  where two faces of the part touch; slicers handle these.
+
+These checks come from the upstream mesh, not from printed parts. **The fit has
+not been tested.**
+
+## Print and fit
+
+- Print upright: skirt on the bed, boss up. The ceiling inside the cup bridges
+  about 17 mm.
+- The screws at A, B, C and E must be **H longer** than the originals.
+- The sleeves cover the block faces on A to D from 3.5 mm below the shoulder.
+  The side holes in B, C and D stay clear, but anything screwed into them that
+  seats on those faces will meet the sleeve wall.
+- D's sleeve reaches 1.6 mm past the edge of P18's plate (x 249.6 against
+  247.96). Check it against the skin there.
+- Raising P19 moves everything above this joint up by H. Check that skins,
+  linkages and cables crossing the joint still line up.
+- Record the printed fit (snug, loose, needs sanding) and the H you used in
+  [BUILD-PROGRESS.md](../../docs/BUILD-PROGRESS.md).
