@@ -57,16 +57,21 @@ BOSSES = [(171.29, 20.81), (172.27, 82.02), (213.61, 46.21), (221.39, 88.88)]  #
 # screw there. The tray just rests on it, held in place by its pocket.
 SCREWED = [True, False, True, True]
 
-# PCA9685, board frame: x along the 62 mm length, y across, z = 0 at the PCB's underside.
-# From the owner's STEP: 62 x 25 x 1.5 mm, Ø2 holes, servo headers along y -12.5..-5,
-# pins 8.5 mm above the PCB, terminal block 8.8 mm, tails 0.5 mm below. The board in
-# the robot has no upright capacitor and (removed) no right-angle 6-pin header.
-PCA_L, PCA_W, PCA_T = 62.0, 25.0, 1.5
-PCA_HOLES = [(-28.0, -9.5), (-28.0, 9.5), (25.75, -9.5), (25.75, 9.5)]
-PCA_HEADER = (-25.5, -12.5, 25.5, -5.0)  # x0, y0, x1, y1
+# PCA9685, board frame: x along the long side, y across, z = 0 at the PCB's underside.
+# Outline, holes and header columns from Adafruit's dimensioned board drawing (owner,
+# 2026-12-08): 2.45 x 1.00 in, holes 2.20 x 0.75 in apart and centred, servo header
+# groups starting 0.95 in left of centre and 0.5 / 0.6 / 0.5 in apart. The owner's STEP
+# had the holes 2.1 mm short; its heights are kept: pins 8.5 mm above the PCB, terminal
+# block 8.8 mm, tails 0.5 mm below. The board in the robot has no upright capacitor and
+# (removed) no right-angle 6-pin header.
+IN = 25.4
+PCA_L, PCA_W, PCA_T = 2.45 * IN, 1.00 * IN, 1.5
+PCA_HOLES = [(sx * 1.10 * IN, sy * 0.375 * IN) for sx in (-1, 1) for sy in (-1, 1)]
+PCA_GROUPS = [-0.95 * IN, -0.45 * IN, 0.15 * IN, 0.65 * IN]   # first column of each group of four
+PCA_HEADER = (-1.0 * IN, -12.7, 1.0 * IN, -4.9)  # x0, y0, x1, y1; rows at y -6.2, -8.75, -11.3
 # Servo groups in use (channels 0-8, three groups of four): at the low-x end, where the
-# owner's photos show them plugged.
-PCA_PLUGGED = [(-25.5, -16.5), (-12.5, -4.0), (4.0, 12.5)]
+# owner's photos show them plugged. Each plug row spans its group's pins +-1.27 mm.
+PCA_PLUGGED = [(g - 0.05 * IN, g + 0.35 * IN) for g in PCA_GROUPS[:3]]
 PLUG_TOP = 1.5 + 2.5 + 14.0 + 6.0        # plastic base, plug housing, wire bend
 
 
@@ -149,11 +154,11 @@ def main():
     # The owner placed it rotated 90°: board x -> +Y, board y -> -X, centre (210, 62).
     pca_t = frame(90, 210 + args.pca_shift, 62 + args.pca_dy, floor1 + args.pca_gap)
     pcb = boxm(-PCA_L / 2, -PCA_W / 2, 0, PCA_L / 2, PCA_W / 2, PCA_T)
-    # Header pin tails, 0.5 mm below the PCB: 16 columns in four groups, rows y -11.25..-6.25 (STEP).
-    pin_x = [g + 2.5 * i for g in (-24.25, -11.75, 4.25, 16.75) for i in range(4)]
+    # Header pin tails, 0.5 mm below the PCB: 16 columns in four groups, rows y -11.3..-6.2.
+    pin_x = [g + 0.1 * IN * i for g in PCA_GROUPS for i in range(4)]
     tails = mf.Manifold.batch_boolean([boxm(x - 0.8, -12.0, -0.5, x + 0.8, -5.5, 0)
                                        for x in pin_x], mf.OpType.Add)
-    pca_body = (pcb + boxm(-31, -12.5, PCA_T, 31, 12.5, PCA_T + 2.0)           # SMD parts
+    pca_body = (pcb + boxm(-PCA_L / 2 + 0.5, -PCA_W / 2, PCA_T, PCA_L / 2 - 0.5, PCA_W / 2, PCA_T + 2.0)  # SMD parts
                 + tails + boxm(*PCA_HEADER[:2], PCA_T, *PCA_HEADER[2:], PCA_T + 8.5)  # headers
                 + boxm(-3, 5, PCA_T, 3, 12.5, PCA_T + 8.8))                     # V+ terminal
     pca_plugs = mf.Manifold.batch_boolean(
@@ -189,7 +194,7 @@ def main():
     perf_fp = box(args.perf_x - W / 2, args.perf_y - L / 2, args.perf_x + W / 2, args.perf_y + L / 2)
     pads = [Point(b).buffer(5.0) for b in BOSSES] + [Point(h).buffer(3.5) for h in pca_holes + perf_holes]
     outline = unary_union([pca_fp.buffer(-1.0), perf_fp.buffer(-1.0)] + pads).convex_hull
-    outline = outline.intersection(Point(PLATE_CENTRE).buffer(PLATE_R + 4.0, 128))
+    outline = outline.intersection(Point(PLATE_CENTRE).buffer(PLATE_R + 6.0, 128))
     # Keep clear of the posts, their feet at tray level and the riser sleeves (down to z 27.35).
     keep = []
     for z in (max(boss_top) + 0.2, floor1 - 0.3, risers.SHOULDER_Z - 0.25):   # above the boss tops
