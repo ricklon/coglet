@@ -4,10 +4,13 @@
 # ///
 """Generate a tray that holds the carrier perfboard and the PCA9685 between P18 and P19.
 
-The tray is a flat printed plate that floats above P18's plate on four printed
-spacers. M2.5 screws go through the tray and the spacers into the four free
-bosses on P18 (Ø2.1 pilots). Both boards screw to standoffs on the tray with M2
-screws.
+The tray is one printed plate that sits straight on P18's four free bosses
+(Ø2.1 pilots): shallow pockets in its flat underside drop over the bosses so it
+stays put while it is screwed down, and three M2.5 screws hold it. It is open over the oval slot,
+where the gear comes up through it. Both boards screw to standoffs on the tray
+with M2 screws. Second version (2026-12-08): the first one, on four loose
+4.6 mm spacers, made the stack too tall and the spacers were hard to hold
+(owner's test fit).
 
 Placement, in P18's print frame (see POST-RISERS.md):
 
@@ -15,13 +18,14 @@ Placement, in P18's print frame (see POST-RISERS.md):
   row faces D/E and sits under P19's opening there, so the plugs and their
   wires rise into P19. Its right-angle 6-pin header is removed (owner).
 - Perfboard over the oval slot, where a gear rises 5 mm above the plate
-  (owner's measurement). The tray covers the slot and clears the gear. The
-  XIAO end sits under P19's middle opening, USB-C toward the B-C gap.
+  (owner's measurement). The tray is cut away there; the perfboard's
+  underside clears the gear top by --gear-clear. The XIAO end sits under
+  P19's middle opening, USB-C toward the B-C gap.
 
 Board envelopes are simplified boxes. The PCA9685 comes from the owner's STEP
 model; the perfboard from tools/carrier/carrier.py and the owner's 16 mm
 overall height. Every clearance below is computed against the upstream reference
-mesh, with P19 raised by the post risers. Nothing has been printed or fitted.
+mesh, with P19 raised by the post risers. This version has not been printed.
 
     uv run tools/make_electronics_tray.py
 """
@@ -50,7 +54,7 @@ GEAR_TOP_Z = PLATE_TOP_Z + 5.0                    # owner: the gear rises 5 mm t
 OVAL_SLOT = (159.0, 39.5, 176.0, 77.0)            # bounds of P18's oval slot, with a margin
 BOSSES = [(171.29, 20.81), (172.27, 82.02), (213.61, 46.21), (221.39, 88.88)]  # Ø2.1 pilots
 # The boss by post A is 4.2 mm from a perfboard standoff, under the perfboard's wiring: no
-# screw there. Its spacer has a peg into the pilot and just holds the tray up.
+# screw there. The tray just rests on it, held in place by its pocket.
 SCREWED = [True, False, True, True]
 
 # PCA9685, board frame: x along the 62 mm length, y across, z = 0 at the PCB's underside.
@@ -101,8 +105,11 @@ def xy(transform, x, y):
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--riser', type=float, default=4.0, help='post riser height H, mm (as built)')
-    p.add_argument('--floor-z', type=float, default=22.5, help='tray underside, mm (gear top is 21)')
-    p.add_argument('--floor', type=float, default=2.0, help='tray thickness, mm')
+    p.add_argument('--pocket', type=float, default=0.6, help='depth of the pockets over the bosses, mm')
+    p.add_argument('--gear-clear', type=float, default=1.0,
+                   help="gap from the gear top to the lowest part of the perfboard's underside, mm")
+    p.add_argument('--gear-margin', type=float, default=0.6, help='tray cut-out beyond the oval slot, mm')
+    p.add_argument('--floor', type=float, default=2.5, help='tray thickness, mm')
     p.add_argument('--pca-shift', type=float, default=7.5,
                    help="PCA9685 moved this far toward D/E from the owner's placement, mm")
     p.add_argument('--pca-dy', type=float, default=2.5, help='and this far toward A/D, mm (clears post C)')
@@ -128,9 +135,15 @@ def main():
     boss_top = []
     for bx, by in BOSSES:
         hits = p18_mesh.ray.intersects_location([[bx + 3.0, by, 60]], [[0, 0, -1]])[0]
-        boss_top.append(float(hits[:, 2].max()))
+        boss_top.append(round(float(hits[:, 2].max()), 2))
 
-    floor0, floor1 = args.floor_z, args.floor_z + args.floor
+    floor0 = round(max(boss_top) - args.pocket, 2)   # flat underside; the bosses sit in pockets
+    floor1 = floor0 + args.floor
+
+    # The oval slot, from P18's plate: the gear comes up inside it.
+    sec = p18_mesh.section(plane_origin=[0, 0, PLATE_TOP_Z - 0.1], plane_normal=[0, 0, 1])
+    slot = [Polygon(h) for g in sec.to_2D(to_2D=np.eye(4))[0].polygons_full for h in g.interiors
+            if Polygon(h).contains(Point(167.0, 57.0))][0]
 
     # ------------------------------------------------------------ PCA9685
     # The owner placed it rotated 90°: board x -> +Y, board y -> -X, centre (210, 62).
@@ -151,7 +164,8 @@ def main():
     # ------------------------------------------------------------ perfboard
     # Board frame from carrier.py: u across (38.1), v along (50.8), row 1 (XIAO, USB-C) at -v.
     # Placed with v along +Y, so USB-C faces the B-C gap.
-    perf_pcb_z = floor1 + args.perf_under + 0.5
+    # As low as the gear allows: the underside wires (perf_under) clear the gear top by gear_clear.
+    perf_pcb_z = max(GEAR_TOP_Z + args.gear_clear + args.perf_under, floor1 + 0.5)
     perf_t = frame(0, args.perf_x, args.perf_y, perf_pcb_z)
     W, L, T = carrier.BOARD_W, carrier.BOARD_H, carrier.BOARD_T
     xiao_top = args.perf_height - args.perf_under
@@ -175,16 +189,22 @@ def main():
     perf_fp = box(args.perf_x - W / 2, args.perf_y - L / 2, args.perf_x + W / 2, args.perf_y + L / 2)
     pads = [Point(b).buffer(5.0) for b in BOSSES] + [Point(h).buffer(3.5) for h in pca_holes + perf_holes]
     outline = unary_union([pca_fp.buffer(-1.0), perf_fp.buffer(-1.0)] + pads).convex_hull
-    outline = outline.intersection(Point(PLATE_CENTRE).buffer(PLATE_R + 3.0, 128))
-    # Keep clear of the posts and of the riser sleeves that come down to z 27.35.
-    sec = p18_mesh.section(plane_origin=[0, 0, risers.SHOULDER_Z - 0.25], plane_normal=[0, 0, 1])
-    posts = unary_union(sec.to_2D(to_2D=np.eye(4))[0].polygons_full)
+    outline = outline.intersection(Point(PLATE_CENTRE).buffer(PLATE_R + 4.0, 128))
+    # Keep clear of the posts, their feet at tray level and the riser sleeves (down to z 27.35).
+    keep = []
+    for z in (max(boss_top) + 0.2, floor1 - 0.3, risers.SHOULDER_Z - 0.25):   # above the boss tops
+        sec = p18_mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+        keep += list(sec.to_2D(to_2D=np.eye(4))[0].polygons_full)
+    posts = unary_union(keep)
     outline = outline.difference(posts.buffer(2.0))
     outline = outline.buffer(-1.0).buffer(1.0)
     if outline.geom_type != 'Polygon':
         outline = max(outline.geoms, key=lambda g: g.area)
 
     tray = prism(outline, floor0, floor1)
+    # Pockets that drop over the Ø8 bosses, so the tray can't slide while it is screwed down.
+    for (bx, by), top in zip(BOSSES, boss_top):
+        tray -= cyl(bx, by, floor0 - 1, top, 8.6)
     for hx, hy in pca_holes:
         tray += cyl(hx, hy, floor1 - 0.01, floor1 + args.pca_gap, 5.0)
     perf_gap = perf_pcb_z - floor1
@@ -198,34 +218,50 @@ def main():
             tray -= cyl(bx, by, floor1 - 1.2, floor1 + 0.01, 5.4)            # head sits 1.2 mm down
     # Notch the standoffs wherever they meet the boards' undersides (solder tails, links).
     tray -= risers.grow_xy(pca_env, 0.4) + risers.grow_xy(perf_env, 0.4)
-    tray = sorted(tray.decompose(), key=lambda s: -s.volume())[0]
+    # Open over the oval slot: the gear rises through the tray's level.
+    tray -= prism(slot.buffer(args.gear_margin), floor0 - 1, perf_pcb_z)
+    # And clear of P18 wherever the underside meets the bosses' fillets or the plate's rim.
+    tray -= risers.grow_xy(p18 ^ boxm(140, 0, PLATE_TOP_Z - 1, 250, 110, perf_pcb_z), 0.3)
+    pieces = sorted(tray.decompose(), key=lambda s: -s.volume())
+    dropped = [round(s.volume(), 2) for s in pieces[1:]]
+    tray = pieces[0]
 
-    spacers = [cyl(bx, by, top, floor0, 7.0) - cyl(bx, by, top - 1, floor0 + 1, 2.8) if screwed
-               else cyl(bx, by, top, floor0, 7.0) + cyl(bx, by, top - 3.0, top + 0.01, 1.9)  # peg
-               for (bx, by), top, screwed in zip(BOSSES, boss_top, SCREWED)]
+    # Every standoff must survive the cuts: a full wall around its pilot, all the way up.
+    standoffs = {}
+    for name, holes, top in (('PCA9685', pca_holes, floor1 + args.pca_gap), ('perfboard', perf_holes, perf_pcb_z)):
+        for hx, hy in holes:
+            ring = cyl(hx, hy, max(boss_top) + 0.1, top - 0.6, 3.4) - cyl(hx, hy, floor0 - 1, top, 1.8)
+            standoffs[f'{name} ({hx:.1f}, {hy:.1f})'] = round((tray ^ ring).volume() / ring.volume(), 3)
+    if min(standoffs.values()) < 0.97:
+        raise SystemExit(f'a standoff was cut into: {standoffs}')
 
     # ------------------------------------------------------------ checks
     def vol(a, b):
         return round((a ^ b).volume(), 3)
     report = {
         'riser_mm': args.riser, 'tray_z_mm': [floor0, floor1], 'boss_tops_z_mm': [round(z, 2) for z in boss_top],
-        'spacer_heights_mm': [round(floor0 - z, 2) for z in boss_top],
-        'gear_clearance_mm': round(floor0 - GEAR_TOP_Z, 2),
+        'boss_pocket_depth_mm': args.pocket, 'floor_over_bosses_under_screw_head_mm': round(floor1 - 1.2 - max(boss_top), 2),
+        'gear_cutout': {'slot_bounds_xy_mm': [round(v, 2) for v in slot.bounds], 'margin_mm': args.gear_margin},
+        'gear_top_to_perfboard_underside_wires_mm': round(perf_pcb_z - args.perf_under - GEAR_TOP_Z, 2),
+        'standoff_wall_kept': standoffs,
+        'dropped_slivers_mm3': dropped,
         'screwed_bosses_xy_mm': [b for b, sc in zip(BOSSES, SCREWED) if sc],
         'support_only_boss_xy_mm': [b for b, sc in zip(BOSSES, SCREWED) if not sc],
-        'pca9685': {'pcb_underside_z_mm': floor1 + args.pca_gap, 'holes_xy_mm': [list(np.round(h, 2)) for h in pca_holes]},
+        'pca9685': {'pcb_underside_z_mm': floor1 + args.pca_gap, 'holes_xy_mm': [list(np.round(h, 2)) for h in pca_holes],
+                    # The pilots go through; keep the tip above the boss tops (one perfboard pilot is over a boss).
+                    'longest_m2_screw_mm': round(PCA_T + floor1 + args.pca_gap - max(boss_top), 2)},
         'perfboard': {'pcb_underside_z_mm': perf_pcb_z, 'top_z_mm': perf_pcb_z + xiao_top,
-                      'holes_xy_mm': [list(np.round(h, 2)) for h in perf_holes]},
+                      'holes_xy_mm': [list(np.round(h, 2)) for h in perf_holes],
+                      'longest_m2_screw_mm': round(T + perf_pcb_z - max(boss_top), 2)},
+        # Boss material runs from z 12.15 to the boss top; the head sits 1.2 mm into the floor.
+        'longest_m25_tray_screw_mm': round(floor1 - 1.2 - 12.15, 2),
         'tray_volume_mm3': round(tray.volume(), 1),
         'overlaps_mm3': {},
     }
-    things = {'tray': tray, 'spacers': mf.Manifold.batch_boolean(spacers, mf.OpType.Add),
-              'PCA9685': pca_env, 'perfboard': perf_env}
+    things = {'tray': tray, 'PCA9685': pca_env, 'perfboard': perf_env}
     names = list(things)
     for i, a in enumerate(names):
         for b in names[i + 1:] + list(around):
-            if {a, b} == {'tray', 'spacers'}:
-                continue  # they meet by design
             sb = things.get(b, around.get(b))
             report['overlaps_mm3'][f'{a} / {b}'] = vol(things[a], sb)
     # Plugs and their wires need open space above: the part of the plug envelope under P19's floor.
@@ -247,20 +283,10 @@ def main():
     # ------------------------------------------------------------ outputs
     exports = CAD / 'exports'
     to_trimesh(tray).export(exports / 'electronics-tray.stl')
-    to_trimesh(spacers[0].translate([-BOSSES[0][0], -BOSSES[0][1], -boss_top[0]])).export(
-        exports / 'electronics-tray-spacer.stl')
-    # The peg spacer prints peg-up: flip it.
-    peg = to_trimesh(spacers[1].translate([-BOSSES[1][0], -BOSSES[1][1], -floor0]).mirror([0, 0, 1]))
-    peg.export(exports / 'electronics-tray-spacer-peg.stl')
-    # Print layout: tray as placed, floor on the bed; the four spacers beside it.
+    # Print layout: flat underside on the bed, standoffs up. The boss pockets bridge.
     t = to_trimesh(tray)
     t.apply_translation(-t.bounds[0])
-    layout = [t]
-    for i, (s, screwed) in enumerate(zip(spacers, SCREWED)):
-        m = to_trimesh(s if screwed else s.mirror([0, 0, 1]))
-        m.apply_translation(-m.bounds[0] + [t.bounds[1][0] + 6, i * 10.0, 0])
-        layout.append(m)
-    trimesh.util.concatenate(layout).export(exports / 'electronics-tray-print.stl')
+    t.export(exports / 'electronics-tray-print.stl')
     # Envelopes for viewing in place.
     for name, env in (('pca9685-envelope', pca_env + pca_plug_env), ('perfboard-envelope', perf_env + usb_env)):
         to_trimesh(env).export(exports / f'{name}.stl')
