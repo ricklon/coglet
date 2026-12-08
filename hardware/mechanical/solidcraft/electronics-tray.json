@@ -1,0 +1,114 @@
+{
+  "riser_mm": 4.0,
+  "tray_z_mm": [
+    22.5,
+    24.5
+  ],
+  "boss_tops_z_mm": [
+    17.9,
+    17.9,
+    17.9,
+    17.9
+  ],
+  "spacer_heights_mm": [
+    4.6,
+    4.6,
+    4.6,
+    4.6
+  ],
+  "gear_clearance_mm": 1.5,
+  "screwed_bosses_xy_mm": [
+    [
+      171.29,
+      20.81
+    ],
+    [
+      213.61,
+      46.21
+    ],
+    [
+      221.39,
+      88.88
+    ]
+  ],
+  "support_only_boss_xy_mm": [
+    [
+      172.27,
+      82.02
+    ]
+  ],
+  "pca9685": {
+    "pcb_underside_z_mm": 26.5,
+    "holes_xy_mm": [
+      [
+        227.0,
+        36.5
+      ],
+      [
+        208.0,
+        36.5
+      ],
+      [
+        227.0,
+        90.25
+      ],
+      [
+        208.0,
+        90.25
+      ]
+    ]
+  },
+  "perfboard": {
+    "pcb_underside_z_mm": 27.5,
+    "top_z_mm": 41.0,
+    "holes_xy_mm": [
+      [
+        168.1,
+        37.15
+      ],
+      [
+        168.1,
+        81.65
+      ],
+      [
+        199.9,
+        37.15
+      ],
+      [
+        199.9,
+        81.65
+      ]
+    ]
+  },
+  "tray_volume_mm3": 9018.4,
+  "overlaps_mm3": {
+    "tray / PCA9685": -0.0,
+    "tray / perfboard": -0.0,
+    "tray / P18": 0.0,
+    "tray / P19 (raised)": 0.0,
+    "tray / risers": 0.0,
+    "spacers / PCA9685": 0.0,
+    "spacers / perfboard": 0.0,
+    "spacers / P18": 0.0,
+    "spacers / P19 (raised)": 0.0,
+    "spacers / risers": 0.0,
+    "PCA9685 / perfboard": 0.0,
+    "PCA9685 / P18": 0.0,
+    "PCA9685 / P19 (raised)": 0.0,
+    "PCA9685 / risers": 0.0,
+    "perfboard / P18": 0.0,
+    "perfboard / P19 (raised)": 0.0,
+    "perfboard / risers": 0.0
+  },
+  "plug_envelope_into_P19_mm3": 0.0,
+  "header_column_to_z60_into_P19_mm3": 300.511,
+  "usb_plug_path_into": {
+    "P18": 0.0,
+    "P19 (raised)": 83.693,
+    "risers": 0.0
+  },
+  "PCA9685_top_z_mm": 36.8,
+  "perfboard_top_z_mm": 41.0,
+  "min_gap_perfboard_to_P19_mm": 0.75,
+  "min_gap_PCA9685_to_P19_mm": 1.25
+}
