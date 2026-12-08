@@ -23,8 +23,8 @@ no loose parts.
 
 | Version | Date | Result (owner's report) |
 |---|---|---|
-| First: flat tray on four loose 4.6 mm spacers | 2026-12-08 | The tray seated well on P18. The stack was too tall, and the spacers wouldn't stay in place while the screws went in |
-| Second: tray on the bosses, open over the gear | | Not printed yet |
+| First: flat tray on four loose 4.6 mm spacers | 2026-12-08 | The tray seated well on P18. The stack was too tall, and the spacers wouldn't stay in place while the screws went in. M2 screws in the standoffs' Ø1.7 pilots held tightly |
+| Second: tray on the bosses, open over the gear, same Ø1.7 standoff pilots | | Not printed yet |
 
 What changed in the second version:
 
@@ -82,7 +82,8 @@ light blue P19.
 - 2026-12-08: the simplified PCA9685 STEP used at first was a little short,
   and its holes didn't line up with the real board. The owner supplied
   Adafruit's dimensioned drawing instead.
-- First tray (2026-12-08): seated well; the stack was too tall; the loose
+- First tray (2026-12-08): seated well; M2 screws held tightly in the
+  standoffs' pilots; the stack was too tall; the loose
   spacers were hard to hold while screwing.
 
 ## Layout (P18's print frame)
