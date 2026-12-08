@@ -90,10 +90,36 @@ adapter's cap comes loose, and A and C lose their boss copy. For a lift under
 These checks come from the upstream mesh, not from printed parts. **The fit has
 not been tested.**
 
-## Print and fit
+## Print
 
-- Print upright: skirt on the bed, boss up. The ceiling inside the cup bridges
-  about 17 mm.
+`post-risers-print.stl` is already laid out for the bed: each adapter stands
+on its open side with the boss up, as below. Print it as it is.
+
+![Print layout on the bed](reference/post-risers-print-bed.png)
+
+![The same layout from below: open cups, sleeve rim on the bed](reference/post-risers-print-underside.png)
+
+| Setting | Use | Why |
+|---|---|---|
+| Orientation | As laid out: open side down, boss up. Don't flip it | The seating face and the new shoulder print flat. Boss-down would put the shoulder on an overhang |
+| Supports | None | The roof over the post (about 17 mm) and over the boss socket (about 10 mm) bridge. Supports inside a blind cup are hard to remove |
+| Brim | 3–5 mm | Only the 1.6 mm sleeve rim touches the bed |
+| Layer height | 0.1, 0.2 or 0.25 mm | The faces that set the lift sit 3.5, 6.5, 7.5 and 10.5 mm above the bed, which these divide evenly. 0.15 rounds them. 0.1 gives the crispest boss |
+| Walls | 4 perimeters (0.4 mm nozzle) | The sleeve is 1.6 mm: solid perimeters, no gap |
+| Infill | 100% (40% at least) | The adapters carry P19 and take screw clamping, and they're small |
+| Material | Match the robot, probably PLA | PETG tends to print slightly fat, so fits get tighter |
+| Seam | Rear or aligned | Keeps it out of the boss socket |
+
+**Print one first.** Print `post-riser-A.stl` alone and check it both ways.
+It should slide over post A and sit flat on the shoulder, and P19's socket at A
+should go onto its boss. If it's tight, rebuild with more clearance:
+`uv run tools/make_post_risers.py --height 4 --clearance 0.3`. If it rocks,
+use `--clearance 0.15`. Then print all four.
+
+## Fit
+
+- Don't overtighten the screws. Each adapter is clamped between P18 and P19,
+  and PLA creeps.
 - The screws at A, B, C and E must be **H longer** than the originals.
 - The sleeves cover the block faces on A to D from 3.5 mm below the shoulder.
   The side holes in B, C and D stay clear, but anything screwed into them that
