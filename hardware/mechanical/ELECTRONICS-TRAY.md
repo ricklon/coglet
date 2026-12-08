@@ -15,6 +15,24 @@ boards screw to standoffs on the tray with M2 screws.
 
 ![Top view: tray, boards, P19's openings and the posts](reference/electronics-tray-top.png)
 
+## How it fits
+
+The tray and spacers are the print files; the boards are their simplified
+envelopes. Open [`solidcraft/electronics-tray-fit.sc`](solidcraft/electronics-tray-fit.sc)
+to turn the whole stack around: P18, the risers, the spacers, the tray, both
+boards and P19 on its risers.
+
+Colours: green P18, yellow risers, red spacers, orange tray, teal perfboard,
+blue PCA9685, light blue P19.
+
+![Exploded: spacers on P18's bosses, the tray on the spacers, the boards on the tray, P19 on its risers](reference/electronics-fit-exploded.png)
+
+![Assembled with P19 see-through: the servo plugs rise into P19's opening](reference/electronics-fit-with-p19.png)
+
+![Assembled with P19 hidden](reference/electronics-fit-assembled.png)
+
+![Sections at x 168 (perfboard over the gear) and x 226 (PCA9685 header row)](reference/electronics-fit-sections.png)
+
 ## Files
 
 | File | What it is |
@@ -25,6 +43,7 @@ boards screw to standoffs on the tray with M2 screws.
 | `exports/electronics-tray-print.stl` | All five laid out for the bed |
 | `exports/pca9685-envelope.stl`, `exports/perfboard-envelope.stl` | The boards' simplified envelopes, in place, for checking only |
 | `solidcraft/electronics-tray.json` | Every setting and check result below |
+| `solidcraft/electronics-tray-fit.sc` | The whole stack in place, coloured, for viewing |
 
 ## What the owner reported
 
