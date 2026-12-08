@@ -36,7 +36,7 @@ mounting and horn dimensions depend on those answers.
 | Recreate editable CAD | Not started | Begin with parts affected by electronics mounting |
 | Servo sizing coupon | Ready for physical trial | 31 round bores, 3.0–6.0 mm; editable SolidCraft source and checked STL/STEP exports; no toothed interface yet |
 | Design carrier installation and horn adaptations | Not started | Dimensions and component variants required before finalizing |
-| Mod: post risers to clear the carrier (P18 to P19) | Ready for physical trial | Four adapters, H = 4 mm (owner confirmed); [design and checks](../hardware/mechanical/POST-RISERS.md); not yet printed or fitted |
+| Mod: post risers to clear the carrier (P18 to P19) | Second print needed | Four adapters, H = 4 mm (owner confirmed); [design and checks](../hardware/mechanical/POST-RISERS.md). First print (2026-12-07, owner): loose on P18, fine on P19, sleeves stood proud of the side-hole faces. Second version (P18 clearance 0.1 mm, flush at those faces) not yet printed |
 | Reconcile carrier generated outputs | Fixed | False stale warnings caused by Windows text encoding; generator now uses UTF-8 explicitly |
 | Write illustrated installation sequence | Not started | Use verified CAD views and physical build photos |
 | Physical build and second-builder validation | Not started | Record observed results only |

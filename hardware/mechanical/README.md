@@ -12,7 +12,8 @@ parametric reconstruction and assembly placement remain to be done.
 Modifications so far:
 
 - [Post risers](POST-RISERS.md): four adapters that lift P19 off P18 so the
-  carrier fits. H = 4 mm; not yet printed.
+  carrier fits. H = 4 mm; second version (tighter on P18, flush at the side
+  screw holes) not yet printed.
 
 The original upstream is now identified as **will-cogley/Coglet**. Printable
 The owner selected its latest C0_6_8 print set as the reconstruction baseline.

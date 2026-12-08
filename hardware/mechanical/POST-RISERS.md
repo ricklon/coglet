@@ -48,11 +48,14 @@ all of it on D's top face.
    extrude it from the skirt depth below the shoulder up to the new shoulder.
    On top of that, add a copy of P18's own top (the boss, or the last 3 mm of D
    and E), raised by H.
-2. Subtract P18, grown by the clearance, so the adapter fits down over the post.
-3. Subtract P19, raised by H and grown by the clearance, so P19 fits onto it.
-4. Cut Ø2.5 screw holes through at A, B, C and E.
+2. Cut the sleeve off flush with the post face that has the side screw hole
+   (A's upper-left face, the bottom face of B and C, D's right face). The body
+   screws on there, so that face gets no wall.
+3. Subtract P18, grown by the P18 clearance, so the adapter fits down over the post.
+4. Subtract P19, raised by H and grown by the P19 clearance, so P19 fits onto it.
+5. Cut Ø2.5 screw holes through at A, B, C and E.
 
-The clearance is applied in X and Y only. The seating faces stay exactly H
+The clearances are applied in X and Y only. The seating faces stay exactly H
 apart, so P19 sits H higher and nothing else changes.
 
 ![Sections through each joint at H = 4 mm](reference/post-risers-sections.png)
@@ -62,7 +65,9 @@ apart, so P19 sits H higher and nothing else changes.
 | Setting | Value | Option |
 |---|---|---|
 | Lift H | **4.0 mm**, confirmed by the owner on 2026-12-07 | `--height` |
-| Clearance per side | 0.2 mm | `--clearance` |
+| Clearance per side, over P18 | 0.1 mm (0.2 was loose) | `--clearance-p18` |
+| Clearance per side, P19 onto the adapter | 0.2 mm (fits) | `--clearance-p19` |
+| Flush at the side-hole faces | on | `--no-flush` turns it off |
 | Sleeve wall | 1.6 mm | `--wall` |
 | Skirt below the shoulder | 3.5 mm (stays above the side holes at z ≈ 25.5) | `--skirt` |
 | Screw clearance hole | 2.5 mm | `--screw` |
@@ -81,14 +86,24 @@ adapter's cap comes loose, and A and C lose their boss copy. For a lift under
 
 - Each adapter is one body, and its overlap with P18 and with the raised P19
   is 0 mm³. That holds by construction, so as an independent check each part
-  was also moved 0.15 mm (less than the clearance) in ±X and ±Y: the overlap
-  stays 0.
-- Volumes: A 1386, B 1163, C 1197, D+E 1767 mm³.
+  was also moved ¾ of its clearance in ±X and ±Y: the overlap stays 0.
+- Volumes: A 1244, B 1018, C 1053, D+E 1651 mm³.
+- Nothing stands proud of the side-hole faces: the cut line for each is in
+  `solidcraft/post-risers.json` (`flush_cut_line_xy_mm`).
 - SolidCraft reports all four as closed. A few edges are shared by four faces,
   where two faces of the part touch; slicers handle these.
 
-These checks come from the upstream mesh, not from printed parts. **The fit has
-not been tested.**
+These checks come from the upstream mesh, not from printed parts.
+
+## Test fit
+
+**First print (2026-12-07, owner's report):** 0.2 mm clearance on both sides,
+full sleeves. The adapters were too loose on P18's posts. P19 fitted onto them
+fine. The sleeve walls on the faces with the side screw holes stood out too
+far for the body that screws on there.
+
+**Second version (this build):** P18 clearance down to 0.1 mm, P19 unchanged at
+0.2 mm, and the sleeve cut flush on the side-hole faces. Not yet printed.
 
 ## Print
 
@@ -114,9 +129,10 @@ on its open side with the boss up, as below. Print it as it is.
 It should slide over post A and sit flat on the shoulder, and P19's socket at A
 should go onto its boss.
 
-- **Tight:** rebuild with more clearance:
-  `uv run tools/make_post_risers.py --height 4 --clearance 0.3`.
-- **Loose side to side:** use `--clearance 0.15`.
+- **Tight on the post:** rebuild with more clearance:
+  `uv run tools/make_post_risers.py --height 4 --clearance-p18 0.15`.
+- **Still loose on the post:** use `--clearance-p18 0.05`.
+- **P19 tight or loose on the adapter:** change `--clearance-p19` the same way.
 - **Doesn't sit flat, or tips on the post top:** the roof inside the cup has
   sagged. Try the support interface below before changing the design.
 
@@ -153,11 +169,10 @@ PETG didn't stick well to PLA in the support. Things to try:
 - Don't overtighten the screws. Each adapter is clamped between P18 and P19,
   and PLA creeps.
 - The screws at A, B, C and E must be **H longer** than the originals.
-- The sleeves cover the block faces on A to D from 3.5 mm below the shoulder.
-  The side holes in B, C and D stay clear, but anything screwed into them that
-  seats on those faces will meet the sleeve wall.
-- D's sleeve reaches 1.6 mm past the edge of P18's plate (x 249.6 against
-  247.96). Check it against the skin there.
+- The sleeves cover the other block faces from 3.5 mm below the shoulder.
+  The faces with the side screw holes (A, B, C, D) have no wall: the adapter is
+  flush with the post there, so the body seats on them as before. The holes
+  themselves (z 24.4–26.3) are below the sleeve.
 - Raising P19 moves everything above this joint up by H. Check that skins,
   linkages and cables crossing the joint still line up.
 - Record the printed fit (snug, loose, needs sanding) and the H you used in
