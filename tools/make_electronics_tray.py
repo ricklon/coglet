@@ -8,9 +8,9 @@ The tray is one printed plate that sits straight on P18's four free bosses
 (Ø2.1 pilots): shallow pockets in its flat underside drop over the bosses so it
 stays put while it is screwed down, and three M2.5 screws hold it. It is open over the oval slot,
 where the gear comes up through it. Both boards screw to standoffs on the tray
-with M2 screws. Second version (2026-12-08): the first one, on four loose
-4.6 mm spacers, made the stack too tall and the spacers were hard to hold
-(owner's test fit).
+with M2 screws. Third version (2026-12-08, owner's test fits): the first, on
+four loose 4.6 mm spacers, made the stack too tall and the spacers were hard
+to hold; in the second, the perfboard (3 mm above the PCA9685) pressed on P19.
 
 Placement, in P18's print frame (see POST-RISERS.md):
 
@@ -18,8 +18,10 @@ Placement, in P18's print frame (see POST-RISERS.md):
   row faces D/E and sits under P19's opening there, so the plugs and their
   wires rise into P19. Its right-angle 6-pin header is removed (owner).
 - Perfboard over the oval slot, where a gear rises 5 mm above the plate
-  (owner's measurement). The tray is cut away there; the perfboard's
-  underside clears the gear top by --gear-clear. The XIAO end sits under
+  (owner's measurement). The tray is cut away there. The perfboard sits at
+  the PCA9685's height (owner, 2026-12-08: at 3 mm higher it pressed on P19),
+  so its PCB is only just above the gear top: its underside must stay flat
+  over the slot. The XIAO end sits under
   P19's middle opening, USB-C toward the B-C gap.
 
 Board envelopes are simplified boxes. The PCA9685 comes from the owner's STEP
@@ -111,8 +113,6 @@ def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--riser', type=float, default=4.0, help='post riser height H, mm (as built)')
     p.add_argument('--pocket', type=float, default=0.6, help='depth of the pockets over the bosses, mm')
-    p.add_argument('--gear-clear', type=float, default=1.0,
-                   help="gap from the gear top to the lowest part of the perfboard's underside, mm")
     p.add_argument('--gear-margin', type=float, default=0.6, help='tray cut-out beyond the oval slot, mm')
     p.add_argument('--floor', type=float, default=2.5, help='tray thickness, mm')
     p.add_argument('--pca-shift', type=float, default=7.5,
@@ -121,7 +121,10 @@ def main():
     p.add_argument('--pca-gap', type=float, default=2.0, help='PCB underside above the tray, mm')
     p.add_argument('--perf-x', type=float, default=184.0, help='perfboard centre x, mm')
     p.add_argument('--perf-y', type=float, default=59.4, help='perfboard centre y, mm')
-    p.add_argument('--perf-under', type=float, default=2.5, help='wires below the perfboard, mm')
+    p.add_argument('--perf-gap', type=float, default=None,
+                   help="perfboard PCB underside above the tray, mm (default: --pca-gap, the PCA9685's height)")
+    p.add_argument('--perf-under', type=float, default=1.5,
+                   help='solder joints and wires below the perfboard, away from the gear, mm')
     p.add_argument('--perf-height', type=float, default=16.0, help='perfboard overall height (owner), mm')
     p.add_argument('--amp-height', type=float, default=8.0, help='amp end above the perfboard, mm (estimate)')
     args = p.parse_args()
@@ -169,8 +172,11 @@ def main():
     # ------------------------------------------------------------ perfboard
     # Board frame from carrier.py: u across (38.1), v along (50.8), row 1 (XIAO, USB-C) at -v.
     # Placed with v along +Y, so USB-C faces the B-C gap.
-    # As low as the gear allows: the underside wires (perf_under) clear the gear top by gear_clear.
-    perf_pcb_z = max(GEAR_TOP_Z + args.gear_clear + args.perf_under, floor1 + 0.5)
+    # At the PCA9685's height. The underside joints (perf_under) must clear the tray's floor.
+    perf_gap = args.pca_gap if args.perf_gap is None else args.perf_gap
+    if args.perf_under > perf_gap - 0.3:
+        raise SystemExit(f'--perf-under {args.perf_under} leaves no room above the tray (gap {perf_gap})')
+    perf_pcb_z = floor1 + perf_gap
     perf_t = frame(0, args.perf_x, args.perf_y, perf_pcb_z)
     W, L, T = carrier.BOARD_W, carrier.BOARD_H, carrier.BOARD_T
     xiao_top = args.perf_height - args.perf_under
@@ -212,7 +218,6 @@ def main():
         tray -= cyl(bx, by, floor0 - 1, top, 8.6)
     for hx, hy in pca_holes:
         tray += cyl(hx, hy, floor1 - 0.01, floor1 + args.pca_gap, 5.0)
-    perf_gap = perf_pcb_z - floor1
     for hx, hy in perf_holes:
         tray += cyl(hx, hy, floor1 - 0.01, floor1 + perf_gap, 5.0)
     for hx, hy in pca_holes + perf_holes:
@@ -247,7 +252,10 @@ def main():
         'riser_mm': args.riser, 'tray_z_mm': [floor0, floor1], 'boss_tops_z_mm': [round(z, 2) for z in boss_top],
         'boss_pocket_depth_mm': args.pocket, 'floor_over_bosses_under_screw_head_mm': round(floor1 - 1.2 - max(boss_top), 2),
         'gear_cutout': {'slot_bounds_xy_mm': [round(v, 2) for v in slot.bounds], 'margin_mm': args.gear_margin},
-        'gear_top_to_perfboard_underside_wires_mm': round(perf_pcb_z - args.perf_under - GEAR_TOP_Z, 2),
+        # Over the oval slot the gear's teeth come up under the perfboard itself: nothing on the
+        # underside there may hang lower than this (the envelope's joints are taken as clear of it).
+        'gear_top_to_perfboard_pcb_mm': round(perf_pcb_z - GEAR_TOP_Z, 2),
+        'perfboard_strip_over_gear_x_mm': [round(args.perf_x - W / 2, 1), round(slot.bounds[2] + args.gear_margin, 1)],
         'standoff_wall_kept': standoffs,
         'dropped_slivers_mm3': dropped,
         'screwed_bosses_xy_mm': [b for b, sc in zip(BOSSES, SCREWED) if sc],

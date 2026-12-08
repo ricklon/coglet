@@ -1,6 +1,6 @@
 # Electronics tray: perfboard and PCA9685 between P18 and P19
 
-> **Second version, not yet printed.** Every clearance here is computed against
+> **Third version, not yet printed.** Every clearance here is computed against
 > the upstream reference mesh, with P19 raised by the 4 mm
 > [post risers](POST-RISERS.md). The positions follow the owner's placement
 > of the PCA9685 in SolidCraft and the owner's answers on 2026-12-07. The
@@ -11,8 +11,9 @@
 One printed tray holds both boards between P18 and P19. It sits straight on
 P18's four free bosses: shallow pockets in its flat underside drop over them,
 so it stays put while you screw it down. Three M2.5 screws hold it. It is open
-over the oval slot, where the gear comes up, and the perfboard sits just above
-the gear. Both boards screw to standoffs on the tray with M2 screws. There are
+over the oval slot, where the gear comes up. Both boards sit at the same
+height, 2 mm above the tray, so the perfboard's PCB is only 0.8 mm above the
+gear top. Both boards screw to standoffs on the tray with M2 screws. There are
 no loose parts.
 
 ![The tray on P18 with both boards (envelopes) and the risers, P19 hidden](reference/electronics-tray-on-p18.png)
@@ -24,22 +25,26 @@ no loose parts.
 | Version | Date | Result (owner's report) |
 |---|---|---|
 | First: flat tray on four loose 4.6 mm spacers | 2026-12-08 | The tray seated well on P18. The stack was too tall, and the spacers wouldn't stay in place while the screws went in. M2 screws in the standoffs' Ø1.7 pilots held tightly |
-| Second: tray on the bosses, open over the gear, same Ø1.7 standoff pilots | | Not printed yet |
+| Second: tray on the bosses, open over the gear, same Ø1.7 standoff pilots | 2026-12-08 | So close: the perfboard pressed up on P19 by a little. Owner: lower the perfboard to the PCA9685's height |
+| Third: perfboard at the PCA9685's height, PCA9685 holes from Adafruit's drawing | | Not printed yet |
 
-What changed in the second version:
+How the heights changed:
 
-| | First | Second | Lower by |
+| | First | Second | Third |
 |---|---|---|---|
-| Tray underside | z 22.5, on spacers | z 17.3, on the bosses (0.6 mm pockets) | 5.2 mm |
-| PCA9685 PCB underside | z 26.5 | z 21.8 | 4.7 mm |
-| Perfboard PCB underside | z 27.5 | z 24.5 | 3.0 mm |
-| Perfboard top (XIAO) | z 41.0 | z 38.0 | 3.0 mm |
-| Loose parts | 4 spacers | none | |
+| Tray underside | z 22.5, on spacers | z 17.3, on the bosses (0.6 mm pockets) | z 17.3 |
+| PCA9685 PCB underside | z 26.5 | z 21.8 | z 21.8 |
+| Perfboard PCB underside | z 27.5 | z 24.5 | z 21.8 |
+| Perfboard standoffs above the tray | 3.0 mm | 4.7 mm | 2.0 mm |
+| Loose parts | 4 spacers | none | none |
 
-The perfboard can't go lower than the gear allows. Its underside wiring
-(taken as 2.5 mm deep) now clears the gear top by 1 mm. If the underside over
-the gear is flatter than that, lower it with `--perf-under`; to close the gap
-further, use `--gear-clear`. The gear moves, so keep some gap.
+**Check the gear under the perfboard.** In the third version the perfboard's
+PCB is only **0.8 mm** above the gear top (the owner's 5 mm figure). Along the
+strip of the perfboard over the oval slot (x 164.9–175.7, about the first
+11 mm in from its long edge on the gear side), nothing on the underside may hang
+lower than that: no solder blobs, wire loops or pin tails, or the gear will
+catch on them. Away from the slot the underside has 2 mm to the tray, and the
+model allows 1.5 mm of solder joints there.
 
 ## How it fits
 
@@ -111,26 +116,27 @@ opening. The second keeps it off post C's riser.
   the four risers and each other are all 0 mm³.
 - All eight standoffs keep a full wall around their pilots after the gear
   cut-out and the boss pockets. The script stops if one is cut into.
-- The perfboard's underside wiring clears the gear top by 1.0 mm.
+- The perfboard's PCB is 0.8 mm above the gear top. Its underside over the
+  slot must be flat (see above): the model's solder-joint allowance there is
+  0.7 mm into the gear's height, and isn't checked against the gear.
 - The plugged servo headers, with plugs and a wire bend up to 24 mm above
   the PCB, rise into P19's opening without touching it. The fourth header group
   (channels 12–15) is under P19's floor: its pins fit, but a plug there won't.
 - The XIAO end of the perfboard sits under P19's middle opening, so its 16 mm
-  height fits. The rest of the board has **3.75 mm** to P19's floor, set by the
-  amp end, which is an estimate (8 mm above the board).
+  height fits. The rest of the board has more than 6 mm to P19's floor (the amp
+  end is an estimate, 8 mm above the board).
 - The PCA9685 has more than 6 mm to P19's floor.
 - The standoffs are notched where the boards' solder tails come down.
 
 ## Open points
 
-- **USB-C cable:** a straight plug in the XIAO still just touches P19's
-  cross-bar (y 26.6–32.6, underside z 34.85): 7.7 mm³ of overlap, down from
-  84 mm³ in the first version. A right-angle or low-profile plug clears it.
-  The cable runs out between posts B and C.
-- **Amp end height** is an estimate. Up to about 11.5 mm above the perfboard
-  fits.
-- The board envelopes are boxes. The perfboard's underside wiring is taken as
-  2.5 mm deep and clear of the corner holes by 3.5 mm, as `carrier.py` requires.
+- **Gear under the perfboard:** 0.8 mm from the PCB, see above.
+- **USB-C cable:** in the model, a straight plug in the XIAO now clears P19's
+  cross-bar (it touched in the first two versions). The cable runs out between
+  posts B and C.
+- **Amp end height** is an estimate.
+- The board envelopes are boxes. The perfboard's underside joints are taken as
+  1.5 mm deep and clear of the corner holes by 3.5 mm, as `carrier.py` requires.
 
 ## Settings
 
@@ -139,12 +145,12 @@ opening. The second keeps it off post C's riser.
 | Riser height H | 4.0 mm | `--riser` |
 | Boss pockets | 0.6 mm deep (tray underside z 17.3) | `--pocket` |
 | Tray thickness | 2.5 mm | `--floor` |
-| Gear top to the perfboard's underside wiring | 1.0 mm | `--gear-clear` |
 | Tray cut-out beyond the oval slot | 0.6 mm | `--gear-margin` |
 | PCA9685 shift toward D/E, toward A/D | 7.5 mm, 2.5 mm | `--pca-shift`, `--pca-dy` |
 | PCA9685 above the tray | 2.0 mm | `--pca-gap` |
+| Perfboard above the tray | 2.0 mm, the same as the PCA9685 | `--perf-gap` |
 | Perfboard centre | (184, 59.4) | `--perf-x`, `--perf-y` |
-| Perfboard underside wiring, overall height | 2.5 mm, 16 mm | `--perf-under`, `--perf-height` |
+| Perfboard underside joints, overall height | 1.5 mm, 16 mm | `--perf-under`, `--perf-height` |
 | Amp end height | 8 mm (estimate) | `--amp-height` |
 
 ```powershell
@@ -162,16 +168,17 @@ uv run tools/make_electronics_tray.py
 
 ## Fit
 
-1. Lay the tray on P18 so the four pockets drop over the bosses. It should sit
+1. Check the perfboard's underside along its gear-side edge (see above).
+2. Lay the tray on P18 so the four pockets drop over the bosses. It should sit
    flat and not slide.
-2. Screw it down with three **M2.5 × 6** screws into the bosses at B, C and
+3. Screw it down with three **M2.5 × 6** screws into the bosses at B, C and
    under the PCA9685. The heads sit in the counterbores. Don't go longer than
    6 mm: the boss is 5.75 mm deep and the screw runs out of it below.
-3. Screw the PCA9685 to its standoffs with **M2 × 5** screws (5.4 mm at most)
-   and the perfboard to its standoffs with **M2 × 6** (8 mm at most).
+4. Screw both boards to their standoffs with **M2 × 5** screws (5.4 mm at
+   most on the PCA9685, 5.5 mm on the perfboard).
    Self-tapping screws bite best; M2 machine screws also cut their own thread.
    The pilots go right through, and one perfboard pilot is over a boss, so don't
    go longer. Don't overtighten.
-4. Plug the servo leads and run them up into P19's opening. Fit P19 on its risers.
-5. Record what fits and what doesn't in
+5. Plug the servo leads and run them up into P19's opening. Fit P19 on its risers.
+6. Record what fits and what doesn't in
    [BUILD-PROGRESS.md](../../docs/BUILD-PROGRESS.md).

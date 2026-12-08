@@ -21,7 +21,11 @@
     ],
     "margin_mm": 0.6
   },
-  "gear_top_to_perfboard_underside_wires_mm": 1.0,
+  "gear_top_to_perfboard_pcb_mm": 0.8,
+  "perfboard_strip_over_gear_x_mm": [
+    164.9,
+    175.7
+  ],
   "standoff_wall_kept": {
     "PCA9685 (227.0, 36.6)": 1.0,
     "PCA9685 (208.0, 36.6)": 1.0,
@@ -76,8 +80,8 @@
     "longest_m2_screw_mm": 5.4
   },
   "perfboard": {
-    "pcb_underside_z_mm": 24.5,
-    "top_z_mm": 38.0,
+    "pcb_underside_z_mm": 21.8,
+    "top_z_mm": 36.3,
     "holes_xy_mm": [
       [
         168.1,
@@ -96,13 +100,13 @@
         81.65
       ]
     ],
-    "longest_m2_screw_mm": 8.2
+    "longest_m2_screw_mm": 5.5
   },
   "longest_m25_tray_screw_mm": 6.45,
-  "tray_volume_mm3": 10335.6,
+  "tray_volume_mm3": 10152.2,
   "overlaps_mm3": {
     "tray / PCA9685": 0.0,
-    "tray / perfboard": 0.0,
+    "tray / perfboard": -0.0,
     "tray / P18": 0.0,
     "tray / P19 (raised)": 0.0,
     "tray / risers": 0.0,
@@ -118,11 +122,11 @@
   "header_column_to_z60_into_P19_mm3": 312.531,
   "usb_plug_path_into": {
     "P18": 0.0,
-    "P19 (raised)": 7.65,
+    "P19 (raised)": 0.0,
     "risers": 0.0
   },
   "PCA9685_top_z_mm": 32.1,
-  "perfboard_top_z_mm": 38.0,
-  "min_gap_perfboard_to_P19_mm": 3.75,
+  "perfboard_top_z_mm": 36.3,
+  "min_gap_perfboard_to_P19_mm": ">6",
   "min_gap_PCA9685_to_P19_mm": ">6"
 }
