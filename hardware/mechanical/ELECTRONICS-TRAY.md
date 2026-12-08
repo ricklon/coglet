@@ -43,7 +43,8 @@ PCB is only **0.8 mm** above the gear top (the owner's 5 mm figure). Along the
 strip of the perfboard over the oval slot (x 164.9–175.7, about the first
 11 mm in from its long edge on the gear side), nothing on the underside may hang
 lower than that: no solder blobs, wire loops or pin tails, or the gear will
-catch on them. Away from the slot the underside has 2 mm to the tray, and the
+catch on them. The owner reports the underside is flat there (2026-12-08).
+Away from the slot the underside has 2 mm to the tray, and the
 model allows 1.5 mm of solder joints there.
 
 ## How it fits
@@ -130,7 +131,8 @@ opening. The second keeps it off post C's riser.
 
 ## Open points
 
-- **Gear under the perfboard:** 0.8 mm from the PCB, see above.
+- **Gear under the perfboard:** 0.8 mm from the PCB. The underside is flat
+  there (owner); check on the test fit that the gear turns freely.
 - **USB-C cable:** in the model, a straight plug in the XIAO now clears P19's
   cross-bar (it touched in the first two versions). The cable runs out between
   posts B and C.
