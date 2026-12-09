@@ -165,7 +165,7 @@ and in the zip names). Bump it and merge first, then tag. The workflow fails a
 tag that doesn't match, before anything is built or published.
 
 ```bash
-git tag v0.1.7 && git push origin v0.1.7
+git tag v0.1.8 && git push origin v0.1.8
 ```
 
 ## Before reflashing a board that came from somewhere else
