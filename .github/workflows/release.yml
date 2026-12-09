@@ -1,7 +1,8 @@
 name: Build, release and publish the Web Programmer
 
 # Every push and PR: host tests plus both firmware builds.
-# A v* tag also publishes a GitHub release and deploys web-programmer/ to Pages.
+# A v* tag also publishes a GitHub release and deploys web-programmer/ to Pages
+# and Cloudflare. Run workflow by hand deploys the site to Cloudflare only.
 on:
   push:
     branches: [main]
@@ -106,3 +107,33 @@ jobs:
       - name: Deploy the site to Cloudflare
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx cf deploy ./web-programmer --message "${GITHUB_REF_NAME}"
+
+  # Run workflow (Actions tab) on main: build the firmware and put the site on
+  # coglet.foofab.net now, without a release. Use it for the first deploy and
+  # for site-only changes. It publishes no GitHub release and leaves Pages alone.
+  site:
+    if: github.event_name == 'workflow_dispatch'
+    needs: firmware
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Cloudflare secrets are set
+        if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
+        run: |
+          echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets first (see docs/FLASHING.md)."
+          exit 1
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: firmware-*
+          merge-multiple: true
+          path: .
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Deploy the site to Cloudflare
+        run: npx cf deploy ./web-programmer --message "manual ${GITHUB_SHA::7}"

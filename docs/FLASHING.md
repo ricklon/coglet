@@ -163,7 +163,10 @@ To make Pages work, set the repo's Pages source to **GitHub Actions** once.
 To make Cloudflare work, add two repository secrets once:
 `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN`, a token allowed to edit
 Workers on that account and Workers routes on the `foofab.net` zone. Until
-both are set, releases skip the Cloudflare step. The site is an assets-only
+both are set, releases skip the Cloudflare step. To deploy the site without a
+release, for the first time or after a site-only change, use **Run workflow**
+on this workflow in the Actions tab, on `main`: it builds the firmware and
+deploys to Cloudflare only. The site is an assets-only
 Worker named `coglet-site` (`cloudflare.config.ts`); `npm ci && npm run
 site:check` checks a deploy locally without uploading anything. Files listed in
 `web-programmer/.assetsignore` (the local server scripts) are not published.
