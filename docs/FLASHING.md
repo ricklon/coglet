@@ -11,8 +11,9 @@ powered rail shouldn't be reset with your hands in the mechanism.
 console for `!wifi`, `!server` and `!coglet` commands. It needs Chrome or Edge on
 a desktop, served from `localhost` or HTTPS.
 
-- **Published:** each `v*` tag deploys the page to GitHub Pages, with that
-  release's firmware (see [Releases](#releases)).
+- **Published:** each `v*` tag deploys the page, with that release's firmware,
+  to `https://coglet.foofab.net` on Cloudflare and to GitHub Pages (see
+  [Releases](#releases)).
 - **Local:**
   ```bash
   just build c3 && just build c6 && just build s3 && just build s3-phrase   # or: just package --build
@@ -155,9 +156,17 @@ and generated manifests are gitignored.
 
 - **every push and PR:** host tests, then both firmware builds;
 - **`v*` tag:** also publishes a GitHub release with the zips, and deploys
-  `web-programmer/` with that firmware to GitHub Pages.
+  `web-programmer/` with that firmware to GitHub Pages and to Cloudflare.
 
 To make Pages work, set the repo's Pages source to **GitHub Actions** once.
+
+To make Cloudflare work, add two repository secrets once:
+`CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN`, a token allowed to edit
+Workers on that account and Workers routes on the `foofab.net` zone. Until
+both are set, releases skip the Cloudflare step. The site is an assets-only
+Worker named `coglet-site` (`cloudflare.config.ts`); `npm ci && npm run
+site:check` checks a deploy locally without uploading anything. Files listed in
+`web-programmer/.assetsignore` (the local server scripts) are not published.
 
 The tag must match `PROJECT_VER` in `firmware/app/CMakeLists.txt`, which is
 the version every Coglet build reports (in `!status`, at agent-hub check-in,

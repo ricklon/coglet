@@ -71,6 +71,9 @@ jobs:
       contents: write
       pages: write
       id-token: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -90,3 +93,16 @@ jobs:
           path: web-programmer
       - id: deploy
         uses: actions/deploy-pages@v4
+      # The same site on Cloudflare at coglet.foofab.net. Skipped until the
+      # repository has the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
+      # secrets, so a release never fails for want of them.
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm ci
+      - name: Deploy the site to Cloudflare
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx cf deploy ./web-programmer --message "${GITHUB_REF_NAME}"
