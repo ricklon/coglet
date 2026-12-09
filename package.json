@@ -2,7 +2,7 @@
   "name": "coglet-site",
   "private": true,
   "type": "module",
-  "description": "Deploys web-programmer/ to Cloudflare Workers Static Assets (coglet.foofab.net).",
+  "description": "Deploys web-programmer/ to Cloudflare Workers Static Assets (coglet.coachablerobots.org).",
   "scripts": {
     "site:check": "cf deploy ./web-programmer --dry-run",
     "site:deploy": "cf deploy ./web-programmer"

@@ -12,7 +12,7 @@ console for `!wifi`, `!server` and `!coglet` commands. It needs Chrome or Edge o
 a desktop, served from `localhost` or HTTPS.
 
 - **Published:** each `v*` tag deploys the page, with that release's firmware,
-  to `https://coglet.foofab.net` on Cloudflare and to GitHub Pages (see
+  to `https://coglet.coachablerobots.org` on Cloudflare and to GitHub Pages (see
   [Releases](#releases)).
 - **Local:**
   ```bash
@@ -162,7 +162,7 @@ To make Pages work, set the repo's Pages source to **GitHub Actions** once.
 
 To make Cloudflare work, add two repository secrets once:
 `CLOUDFLARE_ACCOUNT_ID`, and `CLOUDFLARE_API_TOKEN`, a token allowed to edit
-Workers on that account and Workers routes on the `foofab.net` zone. Until
+Workers on that account and Workers routes on the `coachablerobots.org` zone. Until
 both are set, releases skip the Cloudflare step. To deploy the site without a
 release, for the first time or after a site-only change, use **Run workflow**
 on this workflow in the Actions tab, on `main`: it builds the firmware and

@@ -7,6 +7,6 @@ export default defineConfig({
   worker: {
     name: "coglet-site",
     compatibilityDate: "2026-12-09",
-    domains: ["coglet.foofab.net"],
+    domains: ["coglet.coachablerobots.org"],
   },
 });

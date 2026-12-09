@@ -94,7 +94,7 @@ jobs:
           path: web-programmer
       - id: deploy
         uses: actions/deploy-pages@v4
-      # The same site on Cloudflare at coglet.foofab.net. Skipped until the
+      # The same site on Cloudflare at coglet.coachablerobots.org. Skipped until the
       # repository has the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
       # secrets, so a release never fails for want of them.
       - if: env.CLOUDFLARE_API_TOKEN != ''
@@ -109,7 +109,7 @@ jobs:
         run: npx cf deploy ./web-programmer --message "${GITHUB_REF_NAME}"
 
   # Run workflow (Actions tab) on main: build the firmware and put the site on
-  # coglet.foofab.net now, without a release. Use it for the first deploy and
+  # coglet.coachablerobots.org now, without a release. Use it for the first deploy and
   # for site-only changes. It publishes no GitHub release and leaves Pages alone.
   site:
     if: github.event_name == 'workflow_dispatch'
