@@ -27,10 +27,13 @@ The esp-web-tools bundle is vendored in `web-programmer/vendor/`, so the page wo
 offline, for example at a build night with no internet. Refresh it with
 `just vendor-programmer`.
 
-"Erase and install" wipes NVS: Wi-Fi, OTA URL **and calibration**. Export
-calibration first (`!coglet export`). An update install without erasing keeps
-them, as long as NVS stays at the same offset and size; it has in every Coglet
-partition table so far.
+The installer asks before erasing: an **Erase device** checkbox that starts
+unticked. Leave it unticked on a board that's already set up, and the install
+keeps NVS: Wi-Fi, the OTA URL (with any enrollment token) **and calibration**.
+That holds because no flashed part overlaps NVS, which sits at `0x9000` in every
+Coglet partition table and in the fork's generic XIAO tables. Ticking it wipes
+all of that; export calibration first (`!coglet export`). Erase only a brand-new
+board, or one that ran unrelated firmware.
 
 The firmware also reports its manifest name (`manifest-coglet-c3.json`,
 `manifest-coglet.json` or `manifest-coglet-phrase.json`) to agent-hub at check-in, so the hub knows which
