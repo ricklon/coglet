@@ -19,6 +19,17 @@ jobs:
       image: espressif/idf:v5.5.2
     steps:
       - uses: actions/checkout@v6
+      # A release tag must name the version the firmware reports. v0.1.5 and
+      # v0.1.6 were tagged without a bump and shipped 0.1.4 builds.
+      - name: Tag matches firmware/app PROJECT_VER
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: |
+          have=$(sed -n 's/^set(PROJECT_VER "\(.*\)")$/\1/p' firmware/app/CMakeLists.txt)
+          if [ "${GITHUB_REF_NAME#v}" != "$have" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME, but firmware/app PROJECT_VER is '$have'. Bump PROJECT_VER, merge, then tag v<that version>."
+            exit 1
+          fi
       - name: Controller host tests (fake IDF, no hardware)
         run: python3 firmware/tests/run_host_tests.py
 

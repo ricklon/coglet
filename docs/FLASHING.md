@@ -156,8 +156,13 @@ and generated manifests are gitignored.
 
 To make Pages work, set the repo's Pages source to **GitHub Actions** once.
 
+The tag must match `PROJECT_VER` in `firmware/app/CMakeLists.txt`, which is
+the version every Coglet build reports (in `!status`, at agent-hub check-in,
+and in the zip names). Bump it and merge first, then tag. The workflow fails a
+tag that doesn't match, before anything is built or published.
+
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.1.7 && git push origin v0.1.7
 ```
 
 ## Before reflashing a board that came from somewhere else
