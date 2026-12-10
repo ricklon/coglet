@@ -1,18 +1,29 @@
-/* Shared by every page: the stage bar at the top and the Back/Next links at the bottom. */
-.site-nav { max-width: 800px; margin: 0 auto 1rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; font-size: .82rem; }
+/* Shared by every page: the Coachable Robots header that site.js adds, the
+   stage bar, and the Back/Next links at the bottom. Needs brand/cr.css. */
+
+.cr-top .cr-logo small { font-weight: 500; color: var(--cr-mute); margin-left: .45rem; }
+.cr-top nav a { font-size: 14px; }
+
+.site-nav { margin: 1.5rem auto 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; font-size: 14px; }
 .site-nav a {
-  color: var(--muted, #94a3b8); text-decoration: none; border: 1px solid var(--line, #2d3748);
-  background: var(--card, #1a1f2e); border-radius: 999px; padding: .25rem .7rem;
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0 .8rem;
+  color: var(--cr-ink); text-decoration: none; font-weight: 600;
+  background: var(--cr-panel); border: 2px solid var(--cr-line); border-radius: 12px;
 }
-.site-nav a:hover { color: var(--head, #fff); border-color: var(--accent, #60a5fa); }
-.site-nav a[aria-current="page"] { color: var(--head, #fff); border-color: var(--accent, #60a5fa); background: rgba(96,165,250,.15); }
-.site-nav .n { opacity: .6; margin-right: .25rem; }
-.site-pager { max-width: 800px; margin: 1.5rem auto 0; display: flex; justify-content: space-between; gap: .75rem; }
+.site-nav a:hover { background: var(--cr-soft); }
+.site-nav a[aria-current="page"] { background: var(--cr-red); color: var(--cr-red-ink); }
+.site-nav .n { font: 500 12px/1 var(--cr-mono); opacity: .75; margin-right: .35rem; }
+
+.site-pager { margin: 1.5rem auto 0; display: flex; justify-content: space-between; gap: 14px; }
 .site-pager a {
-  flex: 1; text-decoration: none; border: 1px solid var(--line, #2d3748); background: var(--card, #1a1f2e);
-  border-radius: 10px; padding: .75rem 1rem; color: var(--text, #e2e8f0); font-size: .9rem;
+  flex: 1; text-decoration: none; color: var(--cr-ink); font-weight: 600; font-size: 15px;
+  background: var(--cr-panel); border: var(--cr-edge); border-radius: var(--cr-radius); padding: .8rem 1rem;
 }
-.site-pager a small { display: block; color: var(--muted, #94a3b8); font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
-.site-pager a:hover { border-color: var(--accent, #60a5fa); }
+.site-pager a small { display: block; color: var(--cr-mute); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.site-pager a:hover { background: var(--cr-soft); }
 .site-pager a.next { text-align: right; }
 .site-pager .spacer { flex: 1; }
+
+.cr-foot { margin-top: 2.5rem; }
+.cr-foot .cr-row { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; padding: 1.1rem max(4vw, 16px); font-size: 14px; color: var(--cr-mute); background: var(--cr-deep); }
+.cr-foot nav { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-weight: 600; }
