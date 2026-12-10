@@ -30,7 +30,11 @@
   --cr-soft:light-dark(#ebe3d4,#785e49);
   --cr-deep:light-dark(#e3dac8,#2e241c);
   --cr-line:#1c1510;
-  --cr-grad:light-dark(linear-gradient(#f6f2ea,#efe9dd 40%,#e2d9c7),linear-gradient(#5e4a3a,#49392c 40%,#221b15));
+  /* light-dark() takes colours only: browsers before ~2026 reject it around a
+     gradient and drop the whole background, so the gradient is built from colours. */
+  --cr-grad-top:light-dark(#f6f2ea,#5e4a3a);
+  --cr-grad-end:light-dark(#e2d9c7,#221b15);
+  --cr-grad:linear-gradient(var(--cr-grad-top),var(--cr-bg) 40%,var(--cr-grad-end));
   --cr-shadow:light-dark(rgb(60 40 20/.12),rgb(0 0 0/.35));
   /* text */
   --cr-ink:light-dark(#1f1812,#f8f5f0);
