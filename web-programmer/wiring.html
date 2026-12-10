@@ -4,29 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wire a Coglet, step by step · Coglet</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="brand/cr.css">
+  <script src="brand/theme.js" defer></script>
   <link rel="stylesheet" href="nav.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0f1117; --card: #1a1f2e; --line: #2d3748; --text: #e2e8f0;
-      --muted: #94a3b8; --head: #fff; --accent: #60a5fa; --warn: #fbbf24; --ok: #4ade80;
-      --part: #232a3d; --part-stroke: #475569;
-    }
-    @media (prefers-color-scheme: light) {
-      :root:not([data-theme="dark"]) {
-        --bg: #f8fafc; --card: #fff; --line: #cbd5e1; --text: #1e293b;
-        --muted: #475569; --head: #0f172a; --accent: #1d4ed8; --warn: #92400e; --ok: #166534;
-        --part: #f1f5f9; --part-stroke: #64748b;
-      }
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); padding: 1.5rem 1rem; line-height: 1.5;
-    }
-    header, main { max-width: 860px; margin: 0 auto; }
-    header { margin-bottom: 1.25rem; }
-    h1 { font-size: 1.6rem; color: var(--head); }
-    header p { color: var(--muted); margin-top: .35rem; font-size: .95rem; }
+    /* Colours come from the Coachable Robots kit (brand/cr.css), which handles day and night. */
+    :root { --bg:var(--cr-bg); --card:var(--cr-panel); --line:var(--cr-line); --text:var(--cr-ink); --muted:var(--cr-mute); --head:var(--cr-ink); --accent:var(--cr-accent); --warn:var(--cr-bad); --ok:var(--cr-ok); --part:var(--cr-deep); --part-stroke:var(--cr-mute); }
+    body { padding: 0 0 2.5rem; }
+    body > header:not(.cr-top), main, body > footer:not(.cr-foot), .site-nav, .site-pager { width: min(860px, calc(100% - 2rem)); margin-inline: auto; }
+    body > header:not(.cr-top) { margin-block: 2rem 1.25rem; }
+    h1 { font-size: clamp(30px, 4.4vw, 44px); margin-bottom: .5rem; }
+    body > header:not(.cr-top) p { color: var(--muted); margin-top: .35rem; font-size: .95rem; }
     a { color: var(--accent); }
     code { background: rgba(127,127,127,.18); padding: .05rem .3rem; border-radius: 4px; font-size: .9em; }
     .rules {
@@ -65,10 +55,18 @@
     .step th { width: 5.5rem; }
     .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .8rem; color: var(--muted); }
     .legend i { display: inline-block; width: 1.4rem; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: .3rem; }
-    footer { max-width: 860px; margin: 1.25rem auto 0; color: var(--muted); font-size: .85rem; }
+    body > footer:not(.cr-foot) { margin-top: 1.25rem; color: var(--muted); font-size: .85rem; }
     svg text { font-family: inherit; }
-    .site-nav, .site-pager { max-width: 860px; }
-  </style>
+          /* Brand kit look for the step plates, step pills and pager keys */
+    .step { border:var(--cr-edge) !important; border-radius:var(--cr-radius) !important; box-shadow:0 10px 30px var(--cr-shadow); }
+    .rules, .banner { border:var(--cr-edge) !important; border-color:var(--cr-bad) !important; border-left-width:12px !important; border-radius:var(--cr-radius) !important; }
+    .rules strong, .banner strong { color:var(--cr-ink) !important; }
+    nav.steps button { border:2px solid var(--cr-line) !important; border-radius:12px !important; color:var(--cr-ink) !important; font:600 14px/1.3 var(--cr-sans) !important; }
+    nav.steps button[aria-current="step"] { background:var(--cr-red) !important; color:var(--cr-red-ink) !important; }
+    .pager button { min-height:44px; border:3px solid var(--cr-key-edge) !important; border-radius:var(--cr-radius-sm) !important; box-shadow:inset 0 0 0 2px var(--cr-key-rim); background:var(--cr-go) !important; color:var(--cr-go-ink) !important; font:700 14px/1 var(--cr-sans); text-transform:uppercase; letter-spacing:.02em; }
+    .pager button.ghost { background:var(--cr-panel) !important; color:var(--cr-ink) !important; }
+    th { color:var(--cr-ink) !important; }
+</style>
 </head>
 <body>
 <header>
