@@ -23,8 +23,9 @@ const PAGES = [
   document.body.insertBefore(top, document.body.firstChild);
   const foot = document.createElement('footer');
   foot.className = 'cr-foot';
-  foot.innerHTML = '<div class="cr-stripe"></div><div class="cr-row"><span>Coglet is part of ' +
-    '<a href="https://coachablerobots.org/">Coachable Robots</a>.</span><nav aria-label="Elsewhere">' +
+  foot.innerHTML = '<div class="cr-stripe"></div><div class="cr-row"><span>Coglet is designed by ' +
+    '<a href="https://github.com/will-cogley/Coglet">Will Cogley / NMRobotics</a>. This is the ' +
+    '<a href="https://coachablerobots.org/">Coachable Robots</a> build for agent-hub, not an official Coglet site.</span><nav aria-label="Elsewhere">' +
     '<a href="https://admin.coachablerobots.org/">Hub dashboard</a><a href="https://smartcar.coachablerobots.org/">SmartCar guide</a>' +
     '<a href="https://github.com/ricklon/coglet">GitHub</a></nav></div>';
   document.body.appendChild(foot);

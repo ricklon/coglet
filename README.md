@@ -1,7 +1,9 @@
 # Coglet
 
-Coglet is a small talking robot head built to be an **MCP device for
-[agent-hub](https://github.com/ricklon/agent-hub)**. It has a three-axis neck,
+Coglet is a small robot head designed by **Will Cogley / NMRobotics LTD**
+([will-cogley/Coglet](https://github.com/will-cogley/Coglet)). This repo builds it into a talking head that is an
+**MCP device for [agent-hub](https://github.com/ricklon/agent-hub)**; it is not
+an official Coglet project. See [NOTICE.md](NOTICE.md) for credit and licences. It has a three-axis neck,
 two-axis eyes, a shared top-lid servo, a jaw and two ears: nine hobby servos on
 a PCA9685. There's a microphone and speaker for voice, and an optional camera on
 the S3 build. The brain is a Seeed XIAO ESP32. The C3 runs this repo's own firmware, which
