@@ -114,7 +114,7 @@ Wiring: [pad map](../hardware/WIRING.md#pad-map-every-board) and the
 |---|---|
 | Steady hiss, or a pulsing sound | The amp has no word-select clock. **D2 must carry both amp LRC and mic WS**; D3 carries mic SD only. LRC and WS on D3 is the swapped layout |
 | Silence | The amp's SD pin was grounded (leave SD unconnected), Vin has no 5 V, GND isn't common, a joint is cold, or the firmware was built for the other D2/D3 order. Fix the wires, don't flash to match them |
-| Quiet hiss, more with higher volume | GAIN floating or on GND. Tie GAIN to the amp's own Vin. See [What GAIN does](ASSEMBLY.md#what-gain-does) |
+| Hiss, more with higher volume | GAIN floating or on GND. Tie GAIN to the amp's own Vin. This was the cause of the hiss in the first reported bring-up. See [What GAIN does](ASSEMBLY.md#what-gain-does) |
 | Crackle that follows servo or camera activity | Power noise: share the servo rail with the amp's 5 V, long I²S wires beside servo wires, or no decoupling. Add 100 to 470 µF and 0.1 µF across the amp's Vin and GND |
 
 Both the speaker pair and the I²C pair are easy to swap. The old C3 bench robot
@@ -228,8 +228,10 @@ These come from one builder's first bring-up of an S3 robot: a noisy speaker,
 then no sound, then a pulsing sound, then "invalid state" on every servo
 command. The builder reported that the servo board problem was the **I²C wires
 swapped** (SDA and SCL), and that `0x40` appeared once they were corrected. The
-audio causes below are the likely ones from the code and the wiring docs, and
-the builder hasn't confirmed them. This is a builder's report, not a
+speaker hiss was the amp's **GAIN pin not connected to Vin**, and tying it to
+Vin fixed it. The other audio causes below (the D2/D3 pair, power noise) are
+the likely ones from the code and the wiring docs, and the builder hasn't
+confirmed them. This is a builder's report, not a
 qualification result, and the S3 pad map is still unchecked on hardware.
 
 1. **Do the steps in order.** An early fault imitates a later one. "Invalid
@@ -247,7 +249,9 @@ qualification result, and the S3 pad map is still unchecked on hardware.
 4. **Sound is a poor guide to the cause.** The same wrong wire gave hiss,
    silence or pulsing. Trust the pad map, not the description of the noise.
 5. **A floating pin is a fault.** The amp's GAIN pin left unconnected gives a
-   higher, less stable gain and more noise. Tie it to the amp's own Vin.
+   higher, less stable gain and more noise. It was the cause of the speaker
+   hiss: tying GAIN to the amp's own Vin fixed it. Check it before chasing
+   power noise.
 6. **"Invalid state" on everything means no servo board.** If both `release` and
    `calibrate` fail the same way, read `pca_initialized` in `!coglet state`.
    Then check SDA on D4 and SCL on D5 first: that was the cause.
