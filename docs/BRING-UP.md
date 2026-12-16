@@ -83,7 +83,7 @@ problem, not a mode problem.
 | What you see | Likely cause |
 |---|---|
 | `pca_initialized: false`, `release` and `calibrate` both say invalid state | The board never initialised. Work through the rows below |
-| No devices listed | SDA and SCL swapped (SDA is **D4**, SCL is **D5**), no 3.3 V on the board's VCC, no common ground, or a cold joint |
+| No devices listed | SDA and SCL swapped (SDA is **D4**, SCL is **D5**; this was the cause in the first reported bring-up), no 3.3 V on the board's VCC, no common ground, or a cold joint |
 | `0x41` to `0x7F` but not `0x40` | An address jumper is closed. All open gives `0x40` |
 | `0x20`, `0x22` or other low addresses only | Not a PCA9685, which only lives at `0x40` to `0x7F`. Another I²C part is on those pads, or the "servo board" is something else. Check the chip marking |
 
@@ -226,9 +226,11 @@ hub stages in [QUALIFICATION.md](QUALIFICATION.md).
 
 These come from one builder's first bring-up of an S3 robot: a noisy speaker,
 then no sound, then a pulsing sound, then "invalid state" on every servo
-command. The causes below are the likely ones from the code and the wiring
-docs. They are a builder's report, not a qualification result, and the S3 pad
-map is still unchecked on hardware.
+command. The builder reported that the servo board problem was the **I²C wires
+swapped** (SDA and SCL), and that `0x40` appeared once they were corrected. The
+audio causes below are the likely ones from the code and the wiring docs, and
+the builder hasn't confirmed them. This is a builder's report, not a
+qualification result, and the S3 pad map is still unchecked on hardware.
 
 1. **Do the steps in order.** An early fault imitates a later one. "Invalid
    state" on `release` and `calibrate` looked like a calibration problem, but it
@@ -236,7 +238,8 @@ map is still unchecked on hardware.
    before you touch calibration.
 2. **A layout carried over from the old C3 bench robot has two swapped pairs,
    not one.** D2/D3 (word-select and mic data) and D4/D5 (SDA and SCL) were both
-   the other way round. Check all four pads together.
+   the other way round. Swapping the I²C pair was what brought `0x40` up. Check
+   all four pads together.
 3. **Know the starting state before you swap anything.** Swapping a pair
    without checking where the wires started moved a working layout to a broken
    one, and gave silence and then pulsing. Write down what is on each pad, change
@@ -247,6 +250,7 @@ map is still unchecked on hardware.
    higher, less stable gain and more noise. Tie it to the amp's own Vin.
 6. **"Invalid state" on everything means no servo board.** If both `release` and
    `calibrate` fail the same way, read `pca_initialized` in `!coglet state`.
+   Then check SDA on D4 and SCL on D5 first: that was the cause.
 7. **The addresses a scan finds tell you what is wrong.** `0x40` and `0x70` is
    a healthy PCA9685. Another address from `0x41` up is a closed address jumper.
    Addresses like `0x20` are some other part, because a PCA9685 never sits
