@@ -82,8 +82,11 @@ to its own GPIOs.
 The S3 Coglet sets this layout; SDA/SCL are the XIAO's default I2C pads. Two
 pairs are easy to swap, and each fails in a recognisable way:
 
-- **D2 is WS, D3 is mic data.** Swapped, the amp runs with no LRC (steady hiss)
-  and capture samples a clock line, reading flat zero.
+- **D2 is WS, D3 is mic data.** Swapped, the amp runs with no LRC (steady hiss,
+  or a pulsing sound) and capture samples a clock line, reading flat zero. The
+  fix is amp LRC and mic WS on D2, mic SD alone on D3. A floating amp GAIN pin
+  also raises the noise: tie it to the amp's Vin (see
+  [ASSEMBLY.md](../docs/ASSEMBLY.md#what-gain-does)).
 - **SDA on D4, SCL on D5.** Swapped, no address on the bus answers at all.
 
 > **The C3 bench robot was wired with both pairs the other way round** (D2 mic,
