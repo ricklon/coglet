@@ -141,6 +141,7 @@ live in [hardware/mechanical](hardware/mechanical/README.md), with
 | [docs/FLASHING.md](docs/FLASHING.md) | Web Programmer, CLI builds, packaging, releases, backups before reflashing |
 | [docs/OPERATION.md](docs/OPERATION.md) | Every command (MCP tool and serial form), release/engage/calibrate, quiet mode |
 | [docs/CALIBRATION.md](docs/CALIBRATION.md) | One-servo-at-a-time calibration, backup and restore |
+| [docs/BRING-UP.md](docs/BRING-UP.md) | The order of work from first boot to a calibrated robot, with what to check when a step fails |
 | [docs/QUALIFICATION.md](docs/QUALIFICATION.md) | Staged physical bring-up checklist and the verification record |
 | [docs/decisions.md](docs/decisions.md) | Why things are the way they are |
 | [docs/roadmap.md](docs/roadmap.md) | What's done and what's next |
