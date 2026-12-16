@@ -50,7 +50,9 @@ See the [parts list](../hardware/WIRING.md#parts):
 3. **MAX98357A:** tie **GAIN to the amp's own Vin** for 6 dB (wire J2), never
    to a different supply. Vin is the amp's only supply and goes to 5 V. GAIN
    on 5 V with Vin on 3.3 V feeds 5 V into the 3.3 V rail. Leave SD
-   unconnected.
+   unconnected. Tying GAIN to the XIAO's 5V pad is the same net as the amp's
+   Vin, so it is fine when Vin is on that pad too; a short jumper at the amp
+   is still better. See [What GAIN does](#what-gain-does).
 4. **PCA9685:** check the address jumpers are all open (address 0x40).
 5. **PCA9685 /OE:** many breakouts pull /OE *down*, which keeps the outputs on
    across a reset no matter what the firmware does. For outputs that stay off
@@ -83,8 +85,32 @@ Power for the logic side:
 | XIAO GND | INMP441 GND, MAX98357A GND, PCA9685 GND |
 | Amp + / − | Speaker |
 
-The two pairs people swap: D2/D3 (the amp hisses and the mic reads zero) and
-D4/D5 (nothing answers on the I²C bus).
+The two pairs people swap: D2/D3 (the amp hisses or pulses and the mic reads
+zero) and D4/D5 (nothing answers on the I²C bus).
+
+![Amp and mic wiring on the XIAO ESP32S3](images/audio-wiring.svg)
+
+D2 carries **both** amp LRC and mic WS. D3 carries **only** mic SD. If amp LRC
+and mic WS sit on D3, the amp has no word-select clock and the mic samples the
+wrong pin.
+
+### What GAIN does
+
+GAIN is the MAX98357A's fixed-gain select pin. It sets how much the amp
+amplifies the I²S audio, and the noise along with it. Wiring GAIN to Vin gives
+6 dB, which is what the firmware and this guide assume. Typical settings on
+the usual breakouts (check your board's silkscreen, as defaults differ):
+
+| GAIN pin | Gain |
+|---|---|
+| 100 kΩ to Vin | 3 dB |
+| Vin | **6 dB (Coglet)** |
+| Unconnected | 9 dB |
+| GND | 12 dB |
+| 100 kΩ to GND | 15 dB |
+
+A floating GAIN pin gives a higher, less stable gain and a higher noise
+floor. If the speaker is noisy, check GAIN first and then D2/D3.
 
 ## 4. Wire the servo power
 
